@@ -1,12 +1,11 @@
 [build]
   publish = "public"
-  #command = "git submodule update --init --recursive && hugo"
-  command = "hugo"
+  command = "bash scripts/netlify-hugo.sh"
 
-[context.production.environment]
-  #HUGO_VERSION = "0.44"
-  #HUGO_VERSION = "0.162.1"
+[build.environment]
   HUGO_VERSION = "0.91.2"
   PYTHON_VERSION = "3.11"
+
+[context.production.environment]
   HUGO_ENV = "production"
   HUGO_ENABLEGITINFO = "true"
